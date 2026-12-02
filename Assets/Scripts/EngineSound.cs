@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class EngineSound : MonoBehaviour
@@ -11,9 +12,15 @@ public class EngineSound : MonoBehaviour
         _engineSound = GetComponent<AudioSource>();
     }
 
-    private void Update()
+    private void Start()
     {
-        if (_engine.PowerOn)
+        _engine.PowerOnSet += HandlePowerOnSet;
+        HandlePowerOnSet(_engine.PowerOn);
+    }
+
+    private void HandlePowerOnSet(bool powerOn)
+    {
+        if (powerOn)
         {
             if (!_engineSound.isPlaying)
                 _engineSound.Play();
@@ -22,5 +29,4 @@ public class EngineSound : MonoBehaviour
         else if (_engineSound.isPlaying)
             _engineSound.Stop();
     }
-
 }

@@ -11,9 +11,15 @@ public class EngineExhaust : MonoBehaviour
         _engine = GetComponent<Engine>();
     }
 
-    private void Update()
+    private void Start()
     {
-        if (_engine.PowerOn)
+        _engine.PowerOnSet += HandlePowerOnSet;
+        HandlePowerOnSet(_engine.PowerOn);
+    }
+
+    private void HandlePowerOnSet(bool powerOn)
+    {
+        if (powerOn)
         {
             if (!_exhaustStream.isEmitting)
                 _exhaustStream.Play(true);

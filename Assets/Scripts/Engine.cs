@@ -20,10 +20,15 @@ public class Engine : MonoBehaviour
 
     [Space(10)]
     [SerializeField] private bool _powerOn = false;
+    public event System.Action<bool> PowerOnSet;
     public bool PowerOn
     {
         get => _powerOn;
-        set => _powerOn = value;
+        set
+        {
+            _powerOn = value;
+            PowerOnSet?.Invoke(value);
+        }
     }
     [Range(RPM_IDLE, RPM_MAX)]
     [SerializeField] private int _rpm = RPM_IDLE;
