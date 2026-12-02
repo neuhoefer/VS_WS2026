@@ -15,6 +15,8 @@ public class EngineExhaust : MonoBehaviour
     {
         _engine.PowerOnSet += HandlePowerOnSet;
         HandlePowerOnSet(_engine.PowerOn);
+        _engine.RpmSet += HandleRpmSet;
+        HandleRpmSet(_engine.Rpm);
     }
 
     private void HandlePowerOnSet(bool powerOn)
@@ -23,10 +25,14 @@ public class EngineExhaust : MonoBehaviour
         {
             if (!_exhaustStream.isEmitting)
                 _exhaustStream.Play(true);
-            ParticleSystem.MainModule main = _exhaustStream.main;
-            main.startLifetime = 5.0f + _engine.GetNormalizedRPM() * 5.0f;
         }
         else if (_exhaustStream.isPlaying)
             _exhaustStream.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+    }
+
+    private void HandleRpmSet(int rpm)
+    {
+        ParticleSystem.MainModule main = _exhaustStream.main;
+        main.startLifetime = 5.0f + _engine.GetNormalizedRPM() * 5.0f;
     }
 }

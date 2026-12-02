@@ -32,7 +32,16 @@ public class Engine : MonoBehaviour
     }
     [Range(RPM_IDLE, RPM_MAX)]
     [SerializeField] private int _rpm = RPM_IDLE;
-
+    public event System.Action<int> RpmSet;
+    public int Rpm
+    {
+        get => _rpm;
+        set
+        {
+            _rpm = value;
+            RpmSet?.Invoke(value);
+        }
+    }
     private readonly List<IPowerConsumer> _consumers = new List<IPowerConsumer>();
 
     public void RegisterConsumer(IPowerConsumer consumer)
@@ -44,6 +53,11 @@ public class Engine : MonoBehaviour
     public float GetNormalizedRPM()
     {
         return (float)(_rpm - RPM_IDLE) / (RPM_MAX - RPM_IDLE);
+    }
+
+    public void SetNormalizedRPM(float normalizedRPM)
+    {
+        Rpm = RPM_IDLE + (int)(normalizedRPM * (RPM_MAX - RPM_IDLE));
     }
 
     private void FixedUpdate()

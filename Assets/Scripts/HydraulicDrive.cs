@@ -57,7 +57,7 @@ public class HydraulicDrive : MonoBehaviour, IPowerConsumer
         }
     }
 
-    private float GetCurrentSpeedMS()
+    public float GetCurrentSpeedMS()
     {
         float rpm = Mathf.Abs(_leftWheelColliders[0].rpm + _rightWheelColliders[0].rpm) / 2.0f;
         return rpm * _wheelRadius * Mathf.PI / 30.0f;

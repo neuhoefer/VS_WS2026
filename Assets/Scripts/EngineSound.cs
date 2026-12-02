@@ -16,6 +16,8 @@ public class EngineSound : MonoBehaviour
     {
         _engine.PowerOnSet += HandlePowerOnSet;
         HandlePowerOnSet(_engine.PowerOn);
+        _engine.RpmSet += HandleRpmSet;
+        HandleRpmSet(_engine.Rpm);
     }
 
     private void HandlePowerOnSet(bool powerOn)
@@ -24,9 +26,13 @@ public class EngineSound : MonoBehaviour
         {
             if (!_engineSound.isPlaying)
                 _engineSound.Play();
-            _engineSound.pitch = 0.5f + _engine.GetNormalizedRPM() * 0.5f;
         }
         else if (_engineSound.isPlaying)
             _engineSound.Stop();
+    }
+
+    private void HandleRpmSet(int rpm)
+    {
+        _engineSound.pitch = 0.5f + _engine.GetNormalizedRPM() * 0.5f;
     }
 }
