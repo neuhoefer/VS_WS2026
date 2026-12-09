@@ -42,6 +42,9 @@ public class Engine : MonoBehaviour
             RpmSet?.Invoke(value);
         }
     }
+
+    public float LoadInPercent { get; set; }
+
     private readonly List<IPowerConsumer> _consumers = new List<IPowerConsumer>();
 
     public void RegisterConsumer(IPowerConsumer consumer)
@@ -77,7 +80,8 @@ public class Engine : MonoBehaviour
 
     private void DistributePower()
     {
-        float remainingPower = GetCurrentPower();
+        float totalPower = GetCurrentPower();
+        float remainingPower = totalPower;
 
         foreach (IPowerConsumer consumer in _consumers)
         {
@@ -86,6 +90,8 @@ public class Engine : MonoBehaviour
             consumer.ReceivePower(granted);
             remainingPower -= granted;
         }
+
+        LoadInPercent = totalPower > 0f ? (totalPower - remainingPower) / totalPower * 100f : 0f;
     }
 }
 
